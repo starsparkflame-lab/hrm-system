@@ -53,11 +53,11 @@ mybatis-plus:
 
 file:
   upload:
-    path: D:/JavaEE/code/files/ # 文件存储位置D:\JavaEE\code\files
+    path: ${FILE_UPLOAD_PATH:./files/} # 文件存储位置D:\JavaEE\code\files
 
 # 操作日志文件输出：按天一个文件，落在项目根目录，便于在 IDEA 左侧项目树直接查看
 operlog:
-  file-dir: D:/JavaEE/code/操作日志/
+  file-dir: ${OPERLOG_DIR:./operlog/}
 
 # 日志配置
 logging:
@@ -71,7 +71,7 @@ logging:
     console: '%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n'  # 控制台日志格式
     file: '%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n'  # 文件日志格式
   file:
-    name: D:/JavaEE/code/springboot/logs/application.log  # 日志文件路径
+    name: ${LOG_FILE:./logs/application.log}  # 日志文件路径
     max-size: 10MB  # 单个日志文件最大大小
     max-history: 30  # 日志文件保留天数
     total-size-cap: 1GB  # 日志文件总大小上限
