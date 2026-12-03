@@ -84,10 +84,10 @@ export const setInsurance = (data) => {
 
 // 数据导入
 export const getImportApi = () => {
-  return 'http://localhost:' + process.env.VUE_APP_PORT + url + '/import'
+  return process.env.VUE_APP_BASE_API + url + '/import'
 }
 
 // 数据导出
 export const getExportApi = () => {
-  return 'http://localhost:' + process.env.VUE_APP_PORT + url + '/export'
+  return process.env.VUE_APP_BASE_API + url + '/export'
 }

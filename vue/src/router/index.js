@@ -74,35 +74,39 @@ export const setDynamicRoute = (menuList) => {
   router.addRoute(dynamicRoute) // addRoute()只负责添加路由，但不去重
 }
 
-router.beforeEach((to, from, next) => {
-  // 如果有匹配的路由，则直接跳转
-  if (to.matched.length === 0) {
-    // 如果token存在，则说明已经登录，否则回到登录页面
-    if (store.state.token.token) {
-      // 请求菜单数据
-      getStaffMenu().then(response => {
-        if (response.code === 200) {
-          const menuList = response.data
-          // 任何人都可访问主页
-          menuList.push({
-            id: 0,
-            code: 'home',
-            name: '首页',
-            icon: 's-home',
-            path: '/home',
-            children: []
-          })
-          // 设置动态路由
-          setDynamicRoute(menuList)
-          // 设置菜单
-          store.commit('menu/SET_MENU', menuList)
-        }
-      })
-    } else {
-      next({ name: 'login' })
-    }
+router.beforeEach(async (to, from, next) => {
+  // route already resolved
+  if (to.matched.length !== 0) {
+    next()
+    return
   }
-  next()
+  // no token -> login
+  if (!store.state.token.token) {
+    next({ name: 'login' })
+    return
+  }
+  // token exists: load dynamic routes BEFORE resolving navigation
+  try {
+    const response = await getStaffMenu()
+    if (response && response.code === 200) {
+      const menuList = response.data || []
+      menuList.push({
+        id: 0,
+        code: 'home',
+        name: 'Home',
+        icon: 's-home',
+        path: '/home',
+        children: []
+      })
+      setDynamicRoute(menuList)
+      store.commit('menu/SET_MENU', menuList)
+      // re-enter this navigation so the new routes can match
+      next({ path: to.path, replace: true })
+      return
+    }
+  } catch (e) {
+    console.error('[router] load menu failed', e)
+  }
+  next({ name: 'login' })
 })
-
 export default router // 对外暴露

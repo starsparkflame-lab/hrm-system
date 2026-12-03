@@ -51,20 +51,20 @@ export const getList = (params) => {
 
 // 数据导入
 export const getImportApi = () => {
-  return 'http://localhost:' + process.env.VUE_APP_PORT + url + '/import'
+  return process.env.VUE_APP_BASE_API + url + '/import'
 }
 
 // 数据导出
 export const getExportApi = () => {
-  return 'http://localhost:' + process.env.VUE_APP_PORT + url + '/export'
+  return process.env.VUE_APP_BASE_API + url + '/export'
 }
 
 // 文件上传
 export const getUploadApi = () => {
-  return 'http://localhost:' + process.env.VUE_APP_PORT + url + '/upload'
+  return process.env.VUE_APP_BASE_API + url + '/upload'
 }
 
 // 文件下载
 export const getDownloadApi = () => {
-  return 'http://localhost:' + process.env.VUE_APP_PORT + url + '/download/'
+  return process.env.VUE_APP_BASE_API + url + '/download/'
 }

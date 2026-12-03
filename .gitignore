@@ -9,4 +9,32 @@ vue/node_modules/
 vue/dist/
 *.log
 *.log.*.gz
+.DS_Store# 依赖与构建产物
+node_modules/
+target/
+dist/
+*.zip
+hrm-dist.zip
+
+# 备份文件
+*.bak
+*.bak2
+
+# IDE / 系统
+.idea/
+*.iml
+.vscode/
 .DS_Store
+Thumbs.db
+
+# 日志
+*.log
+logs/
+
+node_modules/
+target/
+dist/
+hrm-dist.zip
+*.bak
+*.bak2
+*.log
