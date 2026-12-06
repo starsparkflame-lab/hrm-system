@@ -35,3 +35,8 @@ Thumbs.db
 *.tmp
 *.bak
 *.orig
+# IDE 临时文件
+.github/modernize/
+.vscode/
+*.iml
+logs/
