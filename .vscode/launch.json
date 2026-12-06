@@ -1,0 +1,55 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "HrmApplication",
+      "request": "launch",
+      "mainClass": "com.cow.HrmApplication",
+      "projectName": "hrm",
+      "cwd": "${workspaceFolder}/springboot"
+    },
+    {
+      "type": "java",
+      "name": "CodeGenerator",
+      "request": "launch",
+      "mainClass": "com.cow.util.CodeGenerator",
+      "projectName": "hrm",
+      "cwd": "${workspaceFolder}/springboot"
+    },
+    {
+      "type": "pwa-chrome",
+      "name": "Vue 前端（Chrome）",
+      "request": "launch",
+      "url": "http://localhost:8080",
+      "webRoot": "${workspaceFolder}/vue/src",
+      "preLaunchTask": "启动 Vue 开发服务器"
+    },
+    {
+      "type": "pwa-msedge",
+      "name": "Vue 前端（Edge）",
+      "request": "launch",
+      "url": "http://localhost:8080",
+      "webRoot": "${workspaceFolder}/vue/src",
+      "preLaunchTask": "启动 Vue 开发服务器"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "全栈：Spring Boot + Vue（Chrome）",
+      "configurations": [
+        "HrmApplication",
+        "Vue 前端（Chrome）"
+      ],
+      "stopAll": true
+    },
+    {
+      "name": "全栈：Spring Boot + Vue（Edge）",
+      "configurations": [
+        "HrmApplication",
+        "Vue 前端（Edge）"
+      ],
+      "stopAll": true
+    }
+  ]
+}

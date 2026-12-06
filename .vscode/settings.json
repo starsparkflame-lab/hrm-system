@@ -1,0 +1,7 @@
+{
+    "cmake.sourceDirectory": "D:/JavaEE/code/vue/node_modules/nan",
+    "code-runner.executorMap": {
+        "java": "cd /d \"$dir\" && chcp 65001 > nul && javac -J-Dfile.encoding=UTF-8 -encoding UTF-8 \"$fileName\" && java -Dfile.encoding=UTF-8 \"$fileNameWithoutExt\""
+    },
+    "java.compile.nullAnalysis.mode": "automatic"
+}

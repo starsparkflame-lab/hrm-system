@@ -1,0 +1,33 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "启动 Vue 开发服务器",
+      "type": "npm",
+      "script": "serve",
+      "path": "vue/",
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "vue-cli",
+        "pattern": [
+          {
+            "regexp": ".*",
+            "file": 1,
+            "location": 2,
+            "message": 3
+          }
+        ],
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "正在编译|Starting development server|启动开发服务器",
+          "endsPattern": "Local:.*http://localhost:8080|App running at:"
+        }
+      },
+      "presentation": {
+        "group": "全栈",
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    }
+  ]
+}

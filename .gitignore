@@ -1,0 +1,37 @@
+# 密钥 / 签名
+*.jks
+*.keystore
+*.pem
+*.key
+*.p12
+*.apk
+*.aab
+
+# 环境
+.env
+.env.local
+.env.*.local
+
+# 构建产物
+node_modules/
+target/
+dist/
+build/
+out/
+bin/
+obj/
+.gradle/
+.idea/
+*.class
+*.jar
+*.war
+logs/
+*.log
+*.log.gz
+
+# 系统
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+*.orig
